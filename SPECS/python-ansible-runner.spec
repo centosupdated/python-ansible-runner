@@ -11,7 +11,7 @@
 
 Name:           python-%{pypi_name}
 Version:        2.0.0a1
-Release:        1%{?dist}
+Release:        3%{?dist}
 Summary:        A tool and python library to interface with Ansible
 
 License:        ASL 2.0
@@ -171,6 +171,12 @@ py.test-3 -v test
 %{_bindir}/ansible-runner
 
 %changelog
+* Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 2.0.0a1-3
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
+
+* Fri Jun 04 2021 Python Maint <python-maint@redhat.com> - 2.0.0a1-2
+- Rebuilt for Python 3.10
+
 * Fri Apr 30 2021 Dan Radez <dradez@redhat.com> - 2.0.0a1
 - updating to version 2.0.0a1
 
