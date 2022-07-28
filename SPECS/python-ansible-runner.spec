@@ -10,8 +10,8 @@
 %endif
 
 Name:           python-%{pypi_name}
-Version:        2.1.3
-Release:        3%{?dist}
+Version:        2.2.1
+Release:        2%{?dist}
 Summary:        A tool and python library to interface with Ansible
 
 License:        ASL 2.0
@@ -28,6 +28,7 @@ BuildRequires: python3dist(pip)
 BuildRequires: python3dist(psutil)
 BuildRequires: python3dist(pexpect) >= 4.6
 BuildRequires: python3dist(pytest)
+BuildRequires: python3dist(pytest-cov)
 BuildRequires: python3dist(pytest-mock)
 BuildRequires: python3dist(pytest-timeout)
 BuildRequires: python3dist(pytest-xdist)
@@ -44,10 +45,6 @@ Ansible Runner is a tool and python library that helps when interfacing with
 Ansible from other systems whether through a container image interface, as a
 standalone tool, or imported into a python project.
 
-%generate_buildrequires
-export PBR_VERSION=%{version}
-%pyproject_buildrequires
-
 %package -n     python3-%{pypi_name}
 Summary:        %{summary}
 %{?python_provide:%python_provide python3-%{pypi_name}}
@@ -60,12 +57,17 @@ standalone tool, or imported into a python project.
 %prep
 %autosetup -n %{pypi_name}-%{version}
 sed -i '166 i \@pytest.mark.skip(reason="can not resolve example.com in build system")' test/integration/test_display_callback.py
+sed -i '/test_resolved_actions/i \@pytest.mark.skip(reason="ansible version lookup is blank in build")' test/integration/test_display_callback.py
+%generate_buildrequires
+export PBR_VERSION=%{version}
+%pyproject_buildrequires
 
 %build
 export PBR_VERSION=%{version}
 %pyproject_wheel
 
 %install
+export PBR_VERSION=%{version}
 %pyproject_install
 cp %{buildroot}/%{_bindir}/ansible-runner %{buildroot}/%{_bindir}/ansible-runner-%{python3_version}
 ln -s ansible-runner-%{python3_version} %{buildroot}/%{_bindir}/ansible-runner-3
@@ -85,6 +87,15 @@ ln -s ansible-runner-%{python3_version} %{buildroot}/%{_bindir}/ansible-runner-3
 %exclude %{python3_sitelib}/test
 
 %changelog
+* Fri Jul 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 2.2.1-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_37_Mass_Rebuild
+
+* Tue Jul 19 2022 Dan Radez <dradez@redhat.com> - 2.2.1-1
+- update to 2.2.1
+
+* Thu Jun 16 2022 Python Maint <python-maint@redhat.com> - 2.1.3-4
+- Rebuilt for Python 3.11
+
 * Tue Apr 12 2022 Dan Radez <dradez@redhat.com> - 2.1.3-3
 - updating to use pyproject macros
 
